@@ -87,11 +87,6 @@ export default async function AdminQueuePage({ searchParams }: PageProps<"/admin
                     {t("organizerSite")} ↗
                   </a>
                 )}
-                {event.source_url && (
-                  <a href={event.source_url} rel="noopener" target="_blank" className="underline">
-                    {t("source")} ({event.source}) ↗
-                  </a>
-                )}
               </p>
             </li>
           ))}

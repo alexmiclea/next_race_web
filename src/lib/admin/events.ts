@@ -8,13 +8,11 @@ export type ReviewStatus = "pending" | "approved" | "rejected";
 export type AdminEvent = Event & {
   status: ReviewStatus;
   review_note: string | null;
-  source: string;
 };
 
 const ADMIN_FIELDS = `
   id, slug, name, organizer, start_date, end_date, start_time, city, county_code, is_virtual,
-  latitude, longitude, website_url, registration_url, source_url,
-  description, description_source_url, status, review_note, source,
+  latitude, longitude, website_url, registration_url, description, status, review_note,
   counties(name),
   races(id, label, distance_km, sort_order, sport_slug, sports(name_ro))
 `;

@@ -27,10 +27,8 @@ export type Event = {
   longitude: number | null;
   website_url: string | null;
   registration_url: string | null;
-  source_url: string | null;
   /** Short fact-only summary written by Claude from the organizer's page (see CLAUDE.md, "Writing race descriptions"). */
   description: string | null;
-  description_source_url: string | null;
   counties: { name: string } | null;
   races: Race[];
 };
@@ -40,8 +38,7 @@ export type County = { code: string; name: string };
 
 const EVENT_FIELDS = `
   id, slug, name, organizer, start_date, end_date, start_time, city, county_code, is_virtual,
-  latitude, longitude, website_url, registration_url, source_url,
-  description, description_source_url,
+  latitude, longitude, website_url, registration_url, description,
   counties(name),
   races(id, label, distance_km, sort_order, sport_slug, sports(name_ro))
 `;
