@@ -1,10 +1,16 @@
+import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { EventCard } from "@/components/EventCard";
 import { FilterForm } from "@/components/FilterForm";
+import { JsonLd } from "@/components/JsonLd";
 import { Slogan } from "@/components/Slogan";
 import { getEvents, getFilterOptions } from "@/lib/events";
 import { getFavoriteIds } from "@/lib/favorites-server";
 import { parseFilters } from "@/lib/filters";
+import { websiteJsonLd } from "@/lib/seo";
+
+// Filtered lists (?sport=…) all point search engines to the plain list.
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default async function Home({ searchParams }: PageProps<"/">) {
   const t = await getTranslations("Home");
@@ -17,6 +23,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
 
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-6 sm:py-10">
+      <JsonLd data={websiteJsonLd()} />
       <header className="mb-6">
         <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
           <Slogan />

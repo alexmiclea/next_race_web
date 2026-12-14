@@ -10,7 +10,7 @@ import { COOKIE_NOTICE_COOKIE, cookieNoticeSeen } from "@/lib/cookie-notice";
 import { getAdminIfSignedIn } from "@/lib/admin/session";
 import { countUpcoming } from "@/lib/events";
 import { FAVORITES_COOKIE, parseFavorites } from "@/lib/favorites";
-import { SITE_NAME, SLOGAN } from "@/lib/site";
+import { SITE_NAME, SITE_URL, SLOGAN } from "@/lib/site";
 import { parseTheme, THEME_COOKIE } from "@/lib/theme";
 import "./globals.css";
 
@@ -23,6 +23,9 @@ const geistSans = Geist({
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Metadata");
   return {
+    // Canonical links are relative to the main address. Each indexed page sets its own;
+    // a canonical here would be inherited by every page.
+    metadataBase: new URL(SITE_URL),
     title: { default: `${SITE_NAME} — ${SLOGAN}`, template: `%s — ${SITE_NAME}` },
     description: t("description"),
     applicationName: SITE_NAME,

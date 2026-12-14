@@ -10,7 +10,7 @@ import { eventSportList } from "@/lib/sports";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Map");
-  return { title: t("title") };
+  return { title: t("title"), alternates: { canonical: "/harta" } };
 }
 
 export default async function MapPage({ searchParams }: PageProps<"/harta">) {

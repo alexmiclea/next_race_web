@@ -5,7 +5,7 @@ import { CONTACT_EMAIL } from "@/lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("About");
-  return { title: { absolute: t("title") } };
+  return { title: { absolute: t("title") }, alternates: { canonical: "/despre" } };
 }
 
 export default async function AboutPage() {
