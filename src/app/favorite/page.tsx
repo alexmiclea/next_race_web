@@ -9,7 +9,8 @@ import { isPast, today } from "@/lib/filters";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Favorites");
-  return { title: t("title") };
+  // Each visitor's own list (from a cookie): nothing for search engines to index.
+  return { title: t("title"), robots: { index: false, follow: true } };
 }
 
 export default async function FavoritesPage() {

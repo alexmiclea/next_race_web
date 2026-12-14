@@ -81,6 +81,19 @@ export async function getEvents(
   return data.map(sortRaces);
 }
 
+/** Slugs of every published event, past ones included, in date order (for the sitemap). */
+export async function getEventSlugs(): Promise<string[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("events")
+    .select("slug")
+    .eq("status", "approved")
+    .order("start_date")
+    .returns<{ slug: string }[]>();
+  if (error) throw new Error(`Loading event slugs failed: ${error.message}`);
+  return data.map((event) => event.slug);
+}
+
 /** Approved events with the given ids (e.g. favourites), past and upcoming, in date order. */
 export async function getEventsByIds(ids: string[]): Promise<Event[]> {
   if (ids.length === 0) return [];

@@ -4,6 +4,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { AdminEventBar } from "@/components/AdminEventBar";
 import { FavoriteButton } from "@/components/FavoriteButton";
+import { JsonLd } from "@/components/JsonLd";
 import { PastTag } from "@/components/PastTag";
 import { SportTag } from "@/components/SportTag";
 import { VirtualTag } from "@/components/VirtualTag";
@@ -13,6 +14,7 @@ import { getFavoriteIds } from "@/lib/favorites-server";
 import { isPast, today } from "@/lib/filters";
 import { formatEventDates } from "@/lib/format";
 import { eventPath } from "@/lib/paths";
+import { eventJsonLd } from "@/lib/seo";
 import { eventSportList, sportClass } from "@/lib/sports";
 
 /** A signed-in admin also sees races that aren't published yet (a preview). */
@@ -29,7 +31,9 @@ export async function generateMetadata({ params }: PageProps<"/concurs/[slug]">)
   return {
     title: event.name,
     // A preview must never end up in search results.
-    ...(event.status !== "approved" && { robots: { index: false, follow: false } }),
+    ...(event.status === "approved"
+      ? { alternates: { canonical: eventPath(event) } }
+      : { robots: { index: false, follow: false } }),
     description:
       event.description ??
       [event.start_date, place, eventSports(event).join(", ")].filter(Boolean).join(" · "),
@@ -60,6 +64,7 @@ export default async function EventPage({ params }: PageProps<"/concurs/[slug]">
 
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-6 sm:py-10">
+      {!preview && <JsonLd data={eventJsonLd(event, today())} />}
       {admin && <AdminEventBar eventId={event.id} status={event.status} />}
       <Link href="/" className="text-sm font-medium text-muted hover:text-foreground">
         ← {t("back")}

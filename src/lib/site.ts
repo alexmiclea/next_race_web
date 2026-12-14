@@ -9,6 +9,13 @@ export const SITE_NAME = "Racely";
  */
 export const SLOGAN = "Find your next race.";
 
+/**
+ * The site's main address (racely.ro and the vercel.app address redirect or point here).
+ * Used for canonical links, the sitemap and structured data, so search engines index
+ * one address per page.
+ */
+export const SITE_URL = "https://www.racely.ro";
+
 /** Public contact address; forwarded to the owner's inbox (see CLAUDE.md, domain). */
 export const CONTACT_EMAIL = "contact@racely.ro";
 
