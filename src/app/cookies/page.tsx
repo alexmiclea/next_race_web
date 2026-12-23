@@ -33,8 +33,9 @@ export default async function CookiesPage() {
         ))}
       </dl>
 
-      <h2 className="mt-8 text-xl font-bold">{t("noTrackingTitle")}</h2>
-      <p className="mt-2 text-muted">{t("noTracking")}</p>
+      {/* Visitor statistics (src/lib/analytics.ts). Keep in sync with what is tracked. */}
+      <h2 className="mt-8 text-xl font-bold">{t("statsTitle")}</h2>
+      <p className="mt-2 text-muted">{t("stats")}</p>
 
       <h2 className="mt-8 text-xl font-bold">{t("thirdPartyTitle")}</h2>
       <p className="mt-2 text-muted">{t("thirdParty")}</p>

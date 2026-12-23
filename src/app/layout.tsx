@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import { cookies } from "next/headers";
+import Script from "next/script";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { CookieNotice } from "@/components/CookieNotice";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { analyticsConfig } from "@/lib/analytics";
 import { COOKIE_NOTICE_COOKIE, cookieNoticeSeen } from "@/lib/cookie-notice";
 import { getAdminIfSignedIn } from "@/lib/admin/session";
 import { countUpcoming } from "@/lib/events";
@@ -44,6 +46,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   // Only the admin carries a login cookie; for everyone else this is a no-op.
   const isAdmin = Boolean(await getAdminIfSignedIn().catch(() => null));
   const showCookieNotice = !cookieNoticeSeen(cookieStore.get(COOKIE_NOTICE_COOKIE)?.value);
+  // Visitor statistics: off until the Umami settings are set, and the admin isn't counted.
+  const analytics = isAdmin ? null : analyticsConfig();
   return (
     <html
       lang={locale}
@@ -58,6 +62,14 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           <SiteFooter />
           {showCookieNotice && <CookieNotice />}
         </NextIntlClientProvider>
+        {analytics && (
+          <Script
+            src={analytics.scriptUrl}
+            data-website-id={analytics.websiteId}
+            data-domains={analytics.domains}
+            strategy="afterInteractive"
+          />
+        )}
       </body>
     </html>
   );

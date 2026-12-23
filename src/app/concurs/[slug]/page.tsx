@@ -10,6 +10,7 @@ import { SportTag } from "@/components/SportTag";
 import { VirtualTag } from "@/components/VirtualTag";
 import { eventPlace, eventSports, getEvent } from "@/lib/events";
 import { getAdminIfSignedIn } from "@/lib/admin/session";
+import { CLICK_EVENTS, clickEventAttributes } from "@/lib/analytics";
 import { getFavoriteIds } from "@/lib/favorites-server";
 import { isPast, today } from "@/lib/filters";
 import { formatEventDates } from "@/lib/format";
@@ -170,6 +171,10 @@ export default async function EventPage({ params }: PageProps<"/concurs/[slug]">
           <a
             href={primaryUrl}
             rel="noopener"
+            {...clickEventAttributes(
+              registrationUrl ? CLICK_EVENTS.registration : CLICK_EVENTS.website,
+              event.slug,
+            )}
             className="inline-flex h-12 items-center justify-center rounded-lg bg-accent px-6 font-semibold text-on-accent hover:opacity-90"
           >
             {registrationUrl ? t("register") : t("website")} ↗
@@ -179,6 +184,7 @@ export default async function EventPage({ params }: PageProps<"/concurs/[slug]">
           <a
             href={event.website_url}
             rel="noopener"
+            {...clickEventAttributes(CLICK_EVENTS.website, event.slug)}
             className="inline-flex h-12 items-center justify-center rounded-lg border border-border px-6 font-semibold hover:bg-surface"
           >
             {t("website")} ↗
