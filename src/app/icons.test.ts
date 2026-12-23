@@ -9,10 +9,12 @@ describe("site icons", () => {
     expect(existsSync(file("favicon.ico"))).toBe(false);
   });
 
-  it("uses the orange R as the browser tab icon", () => {
+  it("uses the volt R on ink as the browser tab icon", () => {
     const svg = readFileSync(file("icon.svg"), "utf8");
     expect(svg).toContain('viewBox="0 0 32 32"');
-    expect(svg).toContain("#c2410c");
+    expect(svg).toContain('fill="#14171c"');
+    expect(svg).toContain('fill="#c6f432"');
+    expect(svg).not.toContain("#c2410c");
   });
 
   it("has a 180 × 180 PNG for phone home screens", () => {

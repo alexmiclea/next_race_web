@@ -9,15 +9,20 @@
   --foreground: #14171c;
   --muted: #5b626d;
   --border: #e2e5ea;
-  --accent: #c2410c;
-  --accent-soft: #fff1e8;
-  --on-accent: #ffffff;
+  /* "Ink & volt": buttons and links are ink with volt text in the light theme and
+     volt in the dark theme. --brand is the volt itself (logo highlight, tab icon),
+     the same in both themes. */
+  --accent: #14171c;
+  --accent-soft: #f4fcd4;
+  --on-accent: #c6f432;
+  --brand: #c6f432;
+  --on-brand: #14171c;
 
   /* Sport colours: main colour (map pins, icons), soft tint (backgrounds) and ink
-     (text on the tint, readable at WCAG AA). Running shares the brand orange. */
-  --running: #c2410c;
-  --running-soft: #fff1e8;
-  --running-ink: #9a3412;
+     (text on the tint, readable at WCAG AA). */
+  --running: #dc3a2a;
+  --running-soft: #fdecea;
+  --running-ink: #a3261b;
   --swimming: #0284c7;
   --swimming-soft: #e0f2fe;
   --swimming-ink: #075985;
@@ -31,9 +36,9 @@
   --other-soft: #f1f5f9;
   --other-ink: #334155;
   /* "A avut loc" label on past races. */
-  --past: #b91c1c;
-  --past-soft: #fee2e2;
-  --past-ink: #991b1b;
+  --past: #64748b;
+  --past-soft: #f1f5f9;
+  --past-ink: #475569;
 }
 
 @theme inline {
@@ -45,6 +50,8 @@
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
   --color-on-accent: var(--on-accent);
+  --color-brand: var(--brand);
+  --color-on-brand: var(--on-brand);
   --color-sport: var(--sport);
   --color-sport-soft: var(--sport-soft);
   --color-sport-ink: var(--sport-ink);
@@ -63,13 +70,13 @@
   --foreground: #e8eaed;
   --muted: #9ba3ae;
   --border: #2a303a;
-  --accent: #fb8a4c;
-  --accent-soft: #2a1a10;
-  --on-accent: #1a0d05;
+  --accent: #c6f432;
+  --accent-soft: #1f2610;
+  --on-accent: #0e1116;
 
-  --running: #fb8a4c;
-  --running-soft: #2a1a10;
-  --running-ink: #fdba74;
+  --running: #ff7466;
+  --running-soft: #2e1513;
+  --running-ink: #ffaaa2;
   --swimming: #38bdf8;
   --swimming-soft: #0c2a3d;
   --swimming-ink: #7dd3fc;
@@ -82,9 +89,9 @@
   --other: #94a3b8;
   --other-soft: #1e2530;
   --other-ink: #cbd5e1;
-  --past: #f87171;
-  --past-soft: #3a1414;
-  --past-ink: #fca5a5;
+  --past: #94a3b8;
+  --past-soft: #1e2530;
+  --past-ink: #cbd5e1;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -95,13 +102,13 @@
     --foreground: #e8eaed;
     --muted: #9ba3ae;
     --border: #2a303a;
-    --accent: #fb8a4c;
-    --accent-soft: #2a1a10;
-    --on-accent: #1a0d05;
+    --accent: #c6f432;
+    --accent-soft: #1f2610;
+    --on-accent: #0e1116;
 
-    --running: #fb8a4c;
-    --running-soft: #2a1a10;
-    --running-ink: #fdba74;
+    --running: #ff7466;
+    --running-soft: #2e1513;
+    --running-ink: #ffaaa2;
     --swimming: #38bdf8;
     --swimming-soft: #0c2a3d;
     --swimming-ink: #7dd3fc;
@@ -114,9 +121,9 @@
     --other: #94a3b8;
     --other-soft: #1e2530;
     --other-ink: #cbd5e1;
-    --past: #f87171;
-    --past-soft: #3a1414;
-    --past-ink: #fca5a5;
+    --past: #94a3b8;
+    --past-soft: #1e2530;
+    --past-ink: #cbd5e1;
   }
 }
 
