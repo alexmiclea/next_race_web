@@ -73,6 +73,10 @@ Resolve these before building much; move each to **Decisions** once settled.
 
 - More scrape sources, especially for swimming, cycling and triathlon
 
+## To do
+
+- Owner's note (Dec 2026): "Fix: Verifică mereu pe site-ul organizatorului". Probably the footer disclaimer (`Footer.disclaimer` in `messages/ro.json`, which says "Verifică mereu site-ul organizatorului."); ask the owner which text they mean before changing it.
+
 ## Domain notes
 
 - A race has at least: name, sport, date, location (city/county), distances, organizer, registration link.
@@ -87,6 +91,15 @@ Resolve these before building much; move each to **Decisions** once settled.
 - Run `npm test`, `npm run typecheck` and `npm run lint` before committing.
 - Don't commit secrets or API keys.
 - No Vercel-specific services (Vercel Postgres/KV/Blob, Edge Config, Vercel Analytics, Vercel Cron, etc.) — keep the app portable. Use Supabase or portable alternatives instead.
+
+## Cloud sessions (phone, claude.ai/code)
+
+The owner sometimes works from a cloud session (Claude app → Code, or claude.ai/code) instead of their PC.
+
+- A cloud session starts from `main` on GitHub. Local-only files aren't there: `.env.local`, `scraper/.env`, `scraper/output/`, `research/race-urls-*.csv`, and anything not pushed yet. Neither is Claude's local memory, so record decisions in this file.
+- The dev server needs `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` to load races; both are safe to set in the cloud environment's settings. Tests, typecheck and lint work without them.
+- Never put `SUPABASE_SECRET_KEY` in a cloud environment. Everything that needs it stays on the PC: the scraper's database writes, `geocode`, `describe:prepare` / `describe:apply` (race descriptions) and `admin:password`.
+- Work on a branch and open a pull request; Vercel builds a preview URL for it, which the owner can check on the phone. Merging into `main` deploys to www.racely.ro, so merge only when the owner asks.
 
 ## Commands
 
