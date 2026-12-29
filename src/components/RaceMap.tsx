@@ -1,8 +1,9 @@
 "use client";
 
 import "leaflet/dist/leaflet.css";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import { ZOOM_HINT_MS, isZoomWheel, zoomKeyLabel } from "@/lib/map-zoom";
 import { eventPath } from "@/lib/paths";
 import { markerColorVar } from "@/lib/sports";
 
@@ -24,10 +25,39 @@ export type MapEvent = {
 const ROMANIA: [number, number] = [45.94, 24.97];
 
 export function RaceMap({ events, focusId }: { events: MapEvent[]; focusId?: string }) {
+  const wrapper = useRef<HTMLDivElement>(null);
   const container = useRef<HTMLDivElement>(null);
+  const [hint, setHint] = useState({ visible: false, key: "Ctrl" });
   const t = useTranslations("Map");
   const detailsLabel = useTranslations("Event")("details");
   const attribution = t("attribution");
+
+  // Only Ctrl/⌘ + wheel (or a trackpad pinch) reaches Leaflet's wheel zoom. A plain
+  // wheel is stopped here, before the map sees it, so the page scrolls on and a hint
+  // says how to zoom.
+  useEffect(() => {
+    const element = wrapper.current;
+    if (!element) return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const onWheel = (event: WheelEvent) => {
+      clearTimeout(timer);
+      if (isZoomWheel(event)) {
+        setHint((current) => ({ ...current, visible: false }));
+        return;
+      }
+      event.stopPropagation();
+      setHint({ visible: true, key: zoomKeyLabel(navigator.userAgent) });
+      timer = setTimeout(
+        () => setHint((current) => ({ ...current, visible: false })),
+        ZOOM_HINT_MS,
+      );
+    };
+    element.addEventListener("wheel", onWheel, { capture: true });
+    return () => {
+      clearTimeout(timer);
+      element.removeEventListener("wheel", onWheel, { capture: true });
+    };
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -37,7 +67,7 @@ export function RaceMap({ events, focusId }: { events: MapEvent[]; focusId?: str
     import("leaflet").then((L) => {
       if (cancelled || !container.current) return;
 
-      const map = L.map(container.current, { scrollWheelZoom: false }).setView(ROMANIA, 7);
+      const map = L.map(container.current).setView(ROMANIA, 7);
       cleanup = () => map.remove();
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 18,
@@ -81,12 +111,22 @@ export function RaceMap({ events, focusId }: { events: MapEvent[]; focusId?: str
   }, [events, focusId, attribution, detailsLabel]);
 
   return (
-    <div
-      ref={container}
-      // `isolate` keeps Leaflet's high z-index layers inside the map, so the filter
-      // dropdowns open on top of it.
-      className="isolate h-[65vh] min-h-80 w-full overflow-hidden rounded-xl border border-border"
-    />
+    // `isolate` on the wrapper keeps Leaflet's high z-index layers inside the map, so the
+    // filter dropdowns open on top of it; on the map itself it keeps them under the hint.
+    <div ref={wrapper} className="relative isolate">
+      <div
+        ref={container}
+        className="isolate h-[65vh] min-h-80 w-full overflow-hidden rounded-xl border border-border"
+      />
+      <div
+        aria-hidden="true"
+        data-testid="zoom-hint"
+        data-visible={hint.visible}
+        className={`pointer-events-none absolute inset-0 z-10 flex items-center justify-center rounded-xl bg-black/50 p-6 text-center text-lg font-semibold text-white transition-opacity duration-300 ${hint.visible ? "opacity-100" : "opacity-0"}`}
+      >
+        {t("zoomHint", { key: hint.key })}
+      </div>
+    </div>
   );
 }
 
