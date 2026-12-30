@@ -12,6 +12,7 @@ import { COOKIE_NOTICE_COOKIE, cookieNoticeSeen } from "@/lib/cookie-notice";
 import { getAdminIfSignedIn } from "@/lib/admin/session";
 import { countUpcoming } from "@/lib/events";
 import { FAVORITES_COOKIE, parseFavorites } from "@/lib/favorites";
+import { BASE_OPEN_GRAPH } from "@/lib/share-image";
 import { SITE_NAME, SITE_URL, SLOGAN } from "@/lib/site";
 import { parseTheme, THEME_COOKIE } from "@/lib/theme";
 import "./globals.css";
@@ -31,6 +32,10 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { default: `${SITE_NAME} — ${SLOGAN}`, template: `%s — ${SITE_NAME}` },
     description: t("description"),
     applicationName: SITE_NAME,
+    // Link previews (WhatsApp, Facebook…). The image is app/opengraph-image.tsx, except
+    // on race pages, which set their own (see BASE_OPEN_GRAPH).
+    openGraph: BASE_OPEN_GRAPH,
+    twitter: { card: "summary_large_image" },
   };
 }
 

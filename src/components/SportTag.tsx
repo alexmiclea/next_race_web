@@ -1,8 +1,11 @@
 import type { ReactNode } from "react";
 import { sportClass, sportStyle, type SportStyle } from "@/lib/sports";
 
-/** Simple line icons, one per sport, so the sport is recognisable without colour. */
-const ICONS: Record<SportStyle, ReactNode> = {
+/**
+ * Simple line icons, one per sport, so the sport is recognisable without colour. The
+ * shapes of a 24 × 24 stroked SVG (also drawn in the share images).
+ */
+export const SPORT_ICON_SHAPES: Record<SportStyle, ReactNode> = {
   running: (
     <>
       <circle cx="14" cy="4.5" r="2" />
@@ -44,7 +47,7 @@ export function SportIcon({ slug, className = "size-4" }: { slug: string; classN
       strokeLinejoin="round"
       className={`shrink-0 ${className}`}
     >
-      {ICONS[sportStyle(slug)]}
+      {SPORT_ICON_SHAPES[sportStyle(slug)]}
     </svg>
   );
 }
