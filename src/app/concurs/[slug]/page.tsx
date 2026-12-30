@@ -16,6 +16,7 @@ import { isPast, today } from "@/lib/filters";
 import { formatEventDates } from "@/lib/format";
 import { eventPath } from "@/lib/paths";
 import { eventJsonLd } from "@/lib/seo";
+import { eventOpenGraph } from "@/lib/share-image";
 import { eventSportList, sportClass } from "@/lib/sports";
 
 /** A signed-in admin also sees races that aren't published yet (a preview). */
@@ -29,11 +30,18 @@ export async function generateMetadata({ params }: PageProps<"/concurs/[slug]">)
   const { event } = await loadEvent((await params).slug);
   if (!event) return {};
   const place = eventPlace(event);
+  const t = await getTranslations();
+  const imageAlt = t("ShareImage.eventAlt", {
+    name: event.name,
+    dates: formatEventDates(await getFormatter(), event),
+    place: event.is_virtual ? t("Event.virtual") : (place ?? t("Event.unknownPlace")),
+  });
   return {
     title: event.name,
-    // A preview must never end up in search results.
+    // A preview must never end up in search results, and has no share image (only
+    // published races get one).
     ...(event.status === "approved"
-      ? { alternates: { canonical: eventPath(event) } }
+      ? { alternates: { canonical: eventPath(event) }, openGraph: eventOpenGraph(event, imageAlt) }
       : { robots: { index: false, follow: false } }),
     description:
       event.description ??

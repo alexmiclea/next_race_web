@@ -1,9 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { eventLookup, eventPath } from "./paths";
+import { eventLookup, eventPath, eventShareImagePath } from "./paths";
 
 describe("eventPath", () => {
   it("links to the event by its slug", () => {
     expect(eventPath({ slug: "bucharest-marathon-2026" })).toBe("/concurs/bucharest-marathon-2026");
+  });
+});
+
+describe("eventShareImagePath", () => {
+  it("sits next to the event's page", () => {
+    expect(eventShareImagePath({ slug: "bucharest-marathon-2026" })).toBe(
+      "/concurs/bucharest-marathon-2026/imagine.png",
+    );
   });
 });
 
